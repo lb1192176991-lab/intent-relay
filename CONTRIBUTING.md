@@ -6,7 +6,7 @@ You can contribute either through **[Intent Relay on Tanduna](https://tanduna.co
 
 ## Finding Something to Work On
 
-1. Check the open GitHub issues labeled [`quest`](https://github.com/thepianistdirector/intent-relay/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) (and [`good first issue`](https://github.com/thepianistdirector/intent-relay/issues?q=is%3Aissue+is%3Aopen+label%3Agood+first+issue) for self-contained starter tasks).
+1. Start with [IR-Q01](https://github.com/thepianistdirector/intent-relay/issues/3), the only quest whose prerequisite is on `main` today. Before picking any other issue labeled [`quest`](https://github.com/thepianistdirector/intent-relay/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) or [`good first issue`](https://github.com/thepianistdirector/intent-relay/issues?q=is%3Aissue+is%3Aopen+label%3Agood+first+issue), check its `dependsOn` in [tanduna/quests.json](tanduna/quests.json): do not start it until that prerequisite has merged.
 2. Review [ROADMAP.md](ROADMAP.md) and [PROGRESS.md](PROGRESS.md) to see the current milestone and active branches.
 3. Comment on the issue before starting larger work so contributors do not duplicate effort.
 
@@ -20,7 +20,7 @@ You can contribute either through **[Intent Relay on Tanduna](https://tanduna.co
    - Distinguish timeout-before-send, ambiguous post-commit timeout (reconcile required), duplicate delivery, and irreversible actions.
    - Never claim an irreversible effect was rolled back.
 4. **Verify locally and in CI:**
-   - Run the quest's stated test command and repository hygiene checks (`node scripts/check-repo-hygiene.mjs`, plus `npm run typecheck && npm test` once the TypeScript workspace is initialized).
+   - Run the quest's stated test command and repository hygiene checks (`npm ci && npm run typecheck && npm test` and `node scripts/check-repo-hygiene.mjs`).
    - Keep failed or unrun checks visible in your PR summary; never self-report skipped checks as passing.
 5. **Open a PR:** Include:
    - What problem or quest the PR addresses (link the issue number or Tanduna quest ID).

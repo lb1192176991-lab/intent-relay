@@ -15,7 +15,7 @@ Every team putting AI agents near real tools hits the same wall: lock agents ins
 
 ## Current Status
 
-- **Stage:** `M0` contributor-ready baseline merged; publishing contributor quests (`tanduna/quests.json`, GitHub issues `#3`–`#12`), next: implementing `v0.1` (`Q1` / `W1`–`W3`) in TypeScript.
+- **Stage:** `M0` contributor-ready baseline and `W1-T1` (TypeScript workspace, declarative operation contracts and SHA-256 approval binding, PR #14) merged; 10 contributor quests open (`tanduna/quests.json`, GitHub issues `#3`–`#12`); next: the rest of `v0.1` (`W1-T2` to `W3`).
 - **What `v0.1` proves first:** An end-to-end synthetic workflow (`inventory -> reservation -> draft order`) in TypeScript with declarative contracts, binding previews that invalidate on argument changes, disk-backed durable execution with reconciliation on ambiguous timeouts, and bounded compensation.
 - **Honesty note:** No finished production UI or live connector catalog exists yet; the image above is an AI-generated concept reference ([provenance](assets/README.md)), not a screenshot. Live progress is tracked in [PROGRESS.md](PROGRESS.md) and [GitHub issue #1](https://github.com/thepianistdirector/intent-relay/issues/1).
 
@@ -30,27 +30,33 @@ Every team putting AI agents near real tools hits the same wall: lock agents ins
 
 ## How to Run
 
-Requires Node.js 22+.
+Requires Node.js `^22.12.0 || ^24.0.0 || >=26.0.0` (the `engines` range in `package.json`).
 
 ```bash
 # Clone the repository
 git clone https://github.com/thepianistdirector/intent-relay.git
 cd intent-relay
 
-# Run repository hygiene and Tanduna quest catalog checks
+# Install, typecheck and run the test suite
+npm ci
+npm run typecheck
+npm test
+
+# Repository hygiene and Tanduna quest catalog checks
 node scripts/check-repo-hygiene.mjs
 node scripts/validate-quests.mjs --self-test
 node scripts/validate-quests.mjs
 ```
 
-Once the `v0.1` TypeScript workspace lands in `W1`–`W3`, `npm ci && npm run typecheck && npm test` will execute the full test suite and `npm run demo` will run the synthetic supplier-order showcase.
+The suite currently covers the `W1-T1` contract layer (operation contracts and approval binding). A runnable `npm run demo` of the synthetic supplier-order showcase is planned for `W3`.
 
 ## How to Contribute
 
 We welcome developers, SREs, ops/infra engineers, and connector maintainers contributing small, well-scoped vertical slices that ladder up to our 12-month roadmap — especially effect contracts, partial-failure fixtures, conformance checks, MCP proxy adapters, and approval UI components.
 
 1. **Pick a quest via Tanduna or GitHub:**
-   - Browse [Intent Relay on Tanduna](https://tanduna.com/projects/intent-relay) (or inspect [tanduna/quests.json](tanduna/quests.json) directly), starting with [W1-T1 on Tanduna](https://tanduna.com/p/intent-relay/tasks/tsk_008dcae410ef951971030363f82adef9) or any open GitHub issue labeled [`quest`](https://github.com/thepianistdirector/intent-relay/issues?q=is%3Aissue+is%3Aopen+label%3Aquest) / [`good first issue`](https://github.com/thepianistdirector/intent-relay/issues?q=is%3Aissue+is%3Aopen+label%3Agood+first+issue).
+   - **Open now:** [IR-Q01](https://github.com/thepianistdirector/intent-relay/issues/3) (an irreversible webhook or Slack notification contract example), the only quest whose prerequisite (`W1-T1`) is on `main`. It is also published on [Intent Relay on Tanduna](https://tanduna.com/projects/intent-relay).
+   - **Waiting on prerequisites:** IR-Q02 to IR-Q10 (GitHub issues `#4`–`#12`) each depend on a `v0.1` module (`W1-T2` to `W3-T2`) that is not on `main` yet; see `dependsOn` in [tanduna/quests.json](tanduna/quests.json). Do not start them until their prerequisite merges.
 2. **Read [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md):**
    - Check the quest's acceptance criteria, scope paths, and test command before coding.
 3. **Open a focused GitHub PR:**
